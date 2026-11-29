@@ -137,6 +137,21 @@ header{transition:box-shadow .3s,background .3s}header.sc{box-shadow:0 6px 24px 
 footer{position:relative}
 footer::before{content:"";display:block;height:28px;max-width:260px;margin:0 auto 16px;background:var(--gold);-webkit-mask:var(--pat) 0 0/28px 28px repeat-x;mask:var(--pat) 0 0/28px 28px repeat-x;opacity:.8}
 .stat{transition:transform .3s}.stat:hover{transform:translateY(-3px)}
+.detail.wide{max-width:1120px}
+.person .btn{margin-top:12px}
+.rsum{display:flex;gap:28px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 26px;margin:18px 0 26px}
+.big-n{font:700 58px 'Reem Kufi';color:var(--gold-d);line-height:1}
+.bars{flex:1;min-width:220px;display:grid;gap:4px}
+.bar{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
+.bar i{flex:1;height:8px;border-radius:8px;background:var(--sky);overflow:hidden}
+.bar u{display:block;height:100%;background:var(--gold);border-radius:8px}
+.endcta{text-align:center;margin-top:40px;padding:36px 20px;border-radius:24px;background:var(--ink);color:var(--bg)}
+.endcta h2{margin-bottom:14px}
+.card.feat{display:grid;grid-template-columns:1.1fr 1fr}
+.feat .thumb{aspect-ratio:auto;min-height:260px}.feat h3{font-size:26px}.feat p{-webkit-line-clamp:5}
+@media(max-width:760px){.card.feat{grid-template-columns:1fr}.feat .thumb{min-height:0;aspect-ratio:16/10}}
+.txt.post{font-size:18px;color:var(--ink);line-height:2}
+.tools #bq{max-width:260px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rv{opacity:1;translate:none}}
 </style>
 </head>
@@ -145,7 +160,7 @@ footer::before{content:"";display:block;height:28px;max-width:260px;margin:0 aut
 <div id="bar"></div><div id="offer"></div>
 <header><div class="wrap">
   <a href="#" class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 66a30 30 0 0 1 60 0z" fill="#E8A33D"/><path d="M8 66h84" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M26 80h48" stroke="currentColor" stroke-width="4" opacity=".35" stroke-linecap="round"/></svg><span id="lgName">أفق</span><small>OFK</small></a>
-  <nav><a href="#courses" data-i="n1"></a><a href="#teachers" data-i="n2"></a><a href="#reviews" data-i="n3"></a><a href="#blog" data-i="n4"></a><a href="#register" data-i="n5"></a></nav>
+  <nav><a href="#courses" data-i="n1"></a><a href="#allteachers" data-i="n2"></a><a href="#allreviews" data-i="n3"></a><a href="#blogs" data-i="n4"></a><a href="#register" data-i="n5"></a></nav>
   <div class="hd-r"><button class="chip" id="thm" aria-label="الوضع الداكن">☾</button><button class="chip" id="lng">EN</button><a class="btn wa sm" data-wa="مرحبًا أفق، أودّ الاستفسار عن الكورسات." target="_blank" rel="noopener" data-i="wa"></a></div>
 </div></header>
 
@@ -165,8 +180,8 @@ footer::before{content:"";display:block;height:28px;max-width:260px;margin:0 aut
   <div class="grid" id="grid"></div>
 </div></section>
 
-<section id="teachers" class="band"><div class="wrap"><div class="head"><h2 data-i="hT"></h2></div><div class="grid" id="tGrid"></div></div></section>
-<section id="reviews"><div class="wrap"><div class="head"><h2 data-i="hR"></h2></div><div class="grid" id="rGrid"></div></div></section>
+<section id="teachers" class="band"><div class="wrap"><div class="head"><h2 data-i="hT"></h2><a class="btn ghost sm" href="#allteachers" data-i="all4"></a></div><div class="grid" id="tGrid"></div></div></section>
+<section id="reviews"><div class="wrap"><div class="head"><h2 data-i="hR"></h2><a class="btn ghost sm" href="#allreviews" data-i="all3"></a></div><div class="grid" id="rGrid"></div></div></section>
 
 <section id="how" class="band"><div class="wrap"><div class="head"><h2 data-i="hH"></h2></div>
   <div class="steps">
@@ -211,7 +226,7 @@ footer::before{content:"";display:block;height:28px;max-width:260px;margin:0 aut
     <div class="panel" id="fp"><h3 id="fTitle"></h3><div class="form" id="fForm"></div>
       <p style="margin-top:14px"><button class="btn gold" id="saveF">حفظ</button> <button class="btn ghost" id="cancelF">إلغاء</button></p></div>
     <div class="panel" id="lp"><h3>العناصر الحالية</h3><div id="list"></div></div>
-    <div class="panel" id="bp" hidden><h3>نسخة احتياطية</h3><button class="btn" id="exp">تصدير</button>
+    <div class="panel" id="bp" hidden><h3>نسخة احتياطية</h3><button class="btn" id="exp">تصدير</button> <button class="btn gold" id="seed">إضافة الكورسات والمقالات الجاهزة</button>
       <label class="btn ghost" style="margin-inline-start:8px">استيراد<input type="file" id="imp" accept=".json" hidden></label></div>
   </div>
 </div></div>
@@ -222,17 +237,17 @@ const COLS=['courses','teachers','reviews','posts'];
 const LV=['مبتدئ','متوسط','متقدم','جميع المستويات'];
 const SCH={
  courses:{n:'الكورسات',f:[['t','اسم الكورس'],['cat','التصنيف'],['d','الوصف','area'],['p','السعر (مثل 400 جنيه)'],['old','السعر قبل الخصم (اختياري)'],['l','المستوى','sel'],['h','المدة'],['v','رابط يوتيوب للكورس (اختياري)'],['img','صورة الكورس','img']]},
- teachers:{n:'المدرّسون',f:[['t','الاسم'],['d','النبذة','area'],['img','الصورة','img']]},
- reviews:{n:'آراء الطلاب',f:[['t','اسم الطالب'],['r','التقييم (1-5)'],['d','التعليق','area']]},
- posts:{n:'المدونة',f:[['t','عنوان المقال'],['d','نص المقال','area'],['img','صورة المقال','img']]},
+ teachers:{n:'المدرّسون',f:[['t','الاسم'],['role','التخصص أو اللقب'],['d','النبذة','area'],['img','الصورة','img']]},
+ reviews:{n:'آراء الطلاب',f:[['t','اسم الطالب'],['r','التقييم (1-5)'],['course','الكورس (اختياري)'],['d','التعليق','area']]},
+ posts:{n:'المدونة',f:[['t','عنوان المقال'],['cat','التصنيف'],['d','نص المقال','area'],['img','صورة المقال','img']]},
  settings:{n:'الإعدادات',f:[['name','اسم الموقع'],['phone','رقم واتساب (دولي بدون +)'],['heroTitle','عنوان الصفحة الرئيسية'],['heroSub','الوصف التعريفي','area'],['heroImg','صورة الواجهة','img'],['trialUrl','رابط يوتيوب للحصة التجريبية'],['students','عدد الطلاب'],['years','سنوات الخبرة'],['offerText','نص العرض (اختياري)'],['offerEnd','نهاية العرض','dt'],['gaId','معرّف Google Analytics (G-XXXX)'],['pass','كلمة المرور']]}
 };
 const DEF={s:{name:'أفق',phone:'201000000000',heroTitle:'أتقن العربية وابدأ من أفقٍ أوسع',heroSub:'كورسات متخصصة في النحو والإملاء والمحادثة والكتابة، بإشراف معلمين محترفين وطلب سريع عبر واتساب.',heroImg:'',trialUrl:'https://www.youtube.com/',students:'',years:'',offerText:'',offerEnd:'',gaId:'',pass:'admin123'},
-courses:[{id:1,ts:1,t:'أساسيات النحو العربي',cat:'نحو',d:'تعلّم قواعد النحو الأساسية بأسلوب مبسّط وتطبيقات عملية.',p:'400 جنيه',old:'500 جنيه',l:'مبتدئ',h:'6 أسابيع',v:'',img:''},{id:2,ts:2,t:'الإملاء والكتابة الصحيحة',cat:'إملاء',d:'اضبط همزاتك وتاءاتك وتجنّب الأخطاء الشائعة في الكتابة.',p:'350 جنيه',old:'',l:'متوسط',h:'4 أسابيع',v:'',img:''},{id:3,ts:3,t:'المحادثة بالعربية الفصحى',cat:'محادثة',d:'تحدّث بثقة بالفصحى المبسّطة من خلال حصص تفاعلية.',p:'500 جنيه',old:'',l:'جميع المستويات',h:'8 أسابيع',v:'',img:''}],
-teachers:[],reviews:[],posts:[]};
-const T={ar:{n1:'الكورسات',n2:'المدرّسون',n3:'آراء الطلاب',n4:'المدونة',n5:'سجّل الآن',wa:'تواصل عبر واتساب',browse:'تصفّح الكورسات',trial:'▶ حصة تجريبية',hC:'كورسات أفق',hT:'مدرّسو أفق',hR:'آراء طلابنا',hH:'كيف تسجّل؟',hG:'سجّل بياناتك ونكمل عبر واتساب',hB:'من المدونة',hF:'الأسئلة الشائعة',send:'أرسل عبر واتساب',all:'كل التصنيفات',all2:'كل المقالات',lv:'كل المستويات',s:'ابحث عن كورس...',order:'اطلب عبر واتساب',more:'التفاصيل',back:'→ رجوع',priv:'سياسة الخصوصية',ref:'سياسة الاسترجاع',adm:'لوحة التحكم',st:'طالب',sc:'كورس',sk:'مدرّس',sy:'سنة خبرة',none:'لا توجد نتائج حاليًا.',left:'ينتهي العرض بعد'},
-en:{n1:'Courses',n2:'Teachers',n3:'Reviews',n4:'Blog',n5:'Register',wa:'WhatsApp us',browse:'Browse courses',trial:'▶ Free trial lesson',hC:'OFK Courses',hT:'Our Teachers',hR:'Student Reviews',hH:'How to enroll',hG:'Send your details via WhatsApp',hB:'From the blog',hF:'FAQ',send:'Send via WhatsApp',all:'All categories',all2:'All articles',lv:'All levels',s:'Search courses...',order:'Order via WhatsApp',more:'Details',back:'← Back',priv:'Privacy policy',ref:'Refund policy',adm:'Admin',st:'students',sc:'courses',sk:'teachers',sy:'years of experience',none:'Nothing here yet.',left:'Offer ends in'}};
-let lang=localStorage.getItem('lg')||'ar',D=JSON.parse(JSON.stringify(DEF)),authed=false,cat='',lvl='';
+courses:[{id:1,ts:1,t:'أساسيات النحو العربي',cat:'نحو',d:'تعلّم قواعد النحو الأساسية بأسلوب مبسّط وتطبيقات عملية.',p:'400 جنيه',old:'500 جنيه',l:'مبتدئ',h:'6 أسابيع',v:'',img:''},{id:2,ts:2,t:'الإملاء والكتابة الصحيحة',cat:'إملاء',d:'اضبط همزاتك وتاءاتك وتجنّب الأخطاء الشائعة في الكتابة.',p:'350 جنيه',old:'',l:'متوسط',h:'4 أسابيع',v:'',img:''},{id:3,ts:3,t:'المحادثة بالعربية الفصحى',cat:'محادثة',d:'تحدّث بثقة بالفصحى المبسّطة من خلال حصص تفاعلية.',p:'500 جنيه',old:'',l:'جميع المستويات',h:'8 أسابيع',v:'',img:''},{id:4,ts:4,t:'القراءة والفهم القرائي',cat:'قراءة',d:'نمّي مهارة القراءة السريعة والفهم العميق للنصوص من خلال نصوص متنوعة وأسئلة تحليلية.',p:'380 جنيه',old:'',l:'متوسط',h:'5 أسابيع',v:'',img:''},{id:5,ts:5,t:'الخط العربي: النسخ والرقعة',cat:'خط',d:'تعلّم أساسيات الخط العربي وقواعد رسم الحروف بتدريب عملي ومتابعة من المدرّس.',p:'300 جنيه',old:'',l:'جميع المستويات',h:'6 أسابيع',v:'',img:''},{id:6,ts:6,t:'الصرف وبناء الكلمة',cat:'صرف',d:'افهم أوزان الأفعال والأسماء وتصريفها لتتقن بناء الكلمات واشتقاقها.',p:'420 جنيه',old:'',l:'متوسط',h:'6 أسابيع',v:'',img:''},{id:7,ts:7,t:'العربية للأطفال',cat:'أطفال',d:'كورس ممتع للأطفال لتعلّم الحروف والقراءة والكتابة بالألعاب والقصص.',p:'350 جنيه',old:'',l:'مبتدئ',h:'8 أسابيع',v:'',img:''},{id:8,ts:8,t:'العربية لغير الناطقين بها',cat:'لغير الناطقين',d:'مسار شامل يبدأ من الصفر: الحروف والمفردات والمحادثة اليومية والقواعد الأساسية.',p:'700 جنيه',old:'',l:'مبتدئ',h:'12 أسبوعًا',v:'',img:''},{id:9,ts:9,t:'الكتابة الإبداعية والتعبير',cat:'كتابة',d:'طوّر أسلوبك في كتابة المقال والقصة والرسالة بعبارات سليمة وأفكار مترابطة.',p:'450 جنيه',old:'550 جنيه',l:'متقدم',h:'6 أسابيع',v:'',img:''},{id:10,ts:10,t:'البلاغة والبيان',cat:'بلاغة',d:'تعرّف على التشبيه والاستعارة والكناية وتذوّق جمال النص العربي وأسراره.',p:'480 جنيه',old:'',l:'متقدم',h:'8 أسابيع',v:'',img:''},{id:11,ts:11,t:'التجويد وتحسين النطق',cat:'نطق',d:'درّب لسانك على مخارج الحروف وصفاتها وتحسين الإلقاء والنطق السليم.',p:'320 جنيه',old:'',l:'مبتدئ',h:'4 أسابيع',v:'',img:''},{id:12,ts:12,t:'العربية للأعمال والمراسلات',cat:'مهنية',d:'اكتب رسائل البريد والتقارير والعروض المهنية بلغة رسمية واضحة وسليمة.',p:'520 جنيه',old:'',l:'متوسط',h:'5 أسابيع',v:'',img:''}],
+teachers:[],reviews:[],posts:[{id:101,ts:1700000001000,t:'كيف تتقن كتابة الهمزة في وسط الكلمة',cat:'إملاء',d:'تُكتب الهمزة المتوسطة على الحرف الذي يناسب أقوى الحركتين: حركتها وحركة الحرف الذي قبلها.\n\nالخطوة الأولى: حدّد حركة الهمزة وحركة ما قبلها.\nالخطوة الثانية: رتّب الحركات من الأقوى إلى الأضعف: الكسرة ثم الضمة ثم الفتحة ثم السكون.\nالخطوة الثالثة: اكتب الهمزة على حرف يناسب الحركة الأقوى: الياء (النبرة) للكسرة، والواو للضمة، والألف للفتحة.\n\nمثال: في كلمة «سُئِل» الهمزة مكسورة وما قبلها مضموم، والكسرة أقوى، فتُكتب على نبرة.',img:''},{id:102,ts:1700000002000,t:'خمس عادات يومية لتحسين لغتك العربية',cat:'نصائح',d:'التحسّن في اللغة يأتي من الاستمرار لا من الجهد المؤقت. جرّب هذه العادات:\n\n1. اقرأ خمس عشرة دقيقة يوميًا في كتاب أو مقال بالفصحى.\n2. دوّن الكلمات الجديدة واستعملها في جمل من إنشائك.\n3. استمع إلى نشرة أخبار أو بودكاست بالفصحى.\n4. اكتب فقرة قصيرة كل يوم وراجعها إملائيًا ونحويًا.\n5. تحدّث بالفصحى المبسّطة مع صديق أو مع نفسك.',img:''},{id:103,ts:1700000003000,t:'الفرق بين الفاعل ونائب الفاعل ببساطة',cat:'نحو',d:'الفاعل هو من قام بالفعل، ويأتي بعد فعل مبني للمعلوم، مثل: «كتبَ الطالبُ الدرسَ».\n\nأما نائب الفاعل فيحل محل الفاعل عندما يُحذف، ويُبنى الفعل للمجهول، مثل: «كُتِبَ الدرسُ».\n\nفي الفعل الماضي المبني للمجهول يُضمّ أوله ويُكسر ما قبل آخره، وفي المضارع يُضمّ أوله ويُفتح ما قبل آخره. وكلاهما مرفوع.',img:''}]};
+const T={ar:{n1:'الكورسات',n2:'المدرّسون',n3:'آراء الطلاب',n4:'المدونة',n5:'سجّل الآن',wa:'تواصل عبر واتساب',browse:'تصفّح الكورسات',trial:'▶ حصة تجريبية',hC:'كورسات أفق',hT:'مدرّسو أفق',hR:'آراء طلابنا',hH:'كيف تسجّل؟',hG:'سجّل بياناتك ونكمل عبر واتساب',hB:'من المدونة',hF:'الأسئلة الشائعة',send:'أرسل عبر واتساب',all:'كل التصنيفات',all2:'كل المقالات',lv:'كل المستويات',s:'ابحث عن كورس...',order:'اطلب عبر واتساب',more:'التفاصيل',back:'→ رجوع',priv:'سياسة الخصوصية',ref:'سياسة الاسترجاع',adm:'لوحة التحكم',st:'طالب',sc:'كورس',sk:'مدرّس',sy:'سنة خبرة',none:'لا توجد نتائج حاليًا.',left:'ينتهي العرض بعد',all3:'كل الآراء',all4:'كل المدرّسين',book:'تواصل مع المدرّس',share:'شاركنا رأيك',rate:'تقييم',ready:'جاهز لتبدأ معنا؟',tI:'نخبة من معلمي اللغة العربية بخبرة وشغف بالتدريس.',rI:'ماذا يقول طلابنا عن تجربتهم معنا.',min:'د قراءة',share2:'شاركه عبر واتساب',rel:'مقالات ذات صلة',bs:'ابحث في المدونة...',bI:'مقالات ونصائح في قواعد العربية والكتابة والمحادثة.',moreC:'عرض المزيد'},
+en:{n1:'Courses',n2:'Teachers',n3:'Reviews',n4:'Blog',n5:'Register',wa:'WhatsApp us',browse:'Browse courses',trial:'▶ Free trial lesson',hC:'OFK Courses',hT:'Our Teachers',hR:'Student Reviews',hH:'How to enroll',hG:'Send your details via WhatsApp',hB:'From the blog',hF:'FAQ',send:'Send via WhatsApp',all:'All categories',all2:'All articles',lv:'All levels',s:'Search courses...',order:'Order via WhatsApp',more:'Details',back:'← Back',priv:'Privacy policy',ref:'Refund policy',adm:'Admin',st:'students',sc:'courses',sk:'teachers',sy:'years of experience',none:'Nothing here yet.',left:'Offer ends in',all3:'All reviews',all4:'All teachers',book:'Contact teacher',share:'Share your review',rate:'ratings',ready:'Ready to start with us?',tI:'Experienced Arabic teachers who love teaching.',rI:'What our students say about their experience.',min:'min read',share2:'Share on WhatsApp',rel:'Related articles',bs:'Search the blog...',bI:'Articles and tips on Arabic grammar, writing and speaking.',moreC:'Show more'}};
+let lang=localStorage.getItem('lg')||'ar',D=JSON.parse(JSON.stringify(DEF)),authed=false,cat='',lvl='',cmax=6;
 const tr=k=>T[lang][k]||k;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -264,9 +279,24 @@ function thumbArt(x){const k=Math.abs(+x.id||0)%PAL.length,[a,b]=PAL[k],u='g'+k+
  ch=esc([...String(x.t||'').replace(/^ال/,'')].find(c=>/[\u0600-\u06FF]/.test(c))||'أ');
  return `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(x.t)}"><defs><linearGradient id="${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><pattern id="p${u}" width="40" height="40" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-opacity=".15"><rect x="10" y="10" width="20" height="20"/><rect x="10" y="10" width="20" height="20" transform="rotate(45 20 20)"/></g></pattern></defs><rect width="320" height="200" fill="url(#${u})"/><rect width="320" height="200" fill="url(#p${u})"/><circle cx="160" cy="100" r="76" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"/><circle cx="160" cy="100" r="64" fill="#fff" fill-opacity=".1"/><text x="160" y="142" text-anchor="middle" font-family="Reem Kufi,serif" font-size="122" font-weight="700" fill="#fff">${ch}</text><path d="M0 180h320" stroke="#fff" stroke-opacity=".3" stroke-width="2"/></svg>`}
 function heroSVG(n){return `<svg viewBox="0 0 400 300" width="100%" role="img" aria-label="${esc(n)}"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8A33D" stop-opacity=".28"/><stop offset="1" stop-color="#E8A33D" stop-opacity="0"/></linearGradient><pattern id="hp" width="30" height="30" patternUnits="userSpaceOnUse"><g fill="none" stroke="#E8A33D" stroke-opacity=".4"><rect x="7" y="7" width="16" height="16"/><rect x="7" y="7" width="16" height="16" transform="rotate(45 15 15)"/></g></pattern></defs><path d="M70 290V120a130 130 0 0 1 260 0v170z" fill="url(#hp)"/><path d="M70 290V120a130 130 0 0 1 260 0v170z" fill="url(#hg)" stroke="#E8A33D" stroke-width="3"/><path d="M92 290V124a108 108 0 0 1 216 0v166z" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="1.5"/><path d="M130 200a70 70 0 0 1 140 0" fill="none" stroke="#E8A33D" stroke-width="2" opacity=".45"/><path d="M155 200a45 45 0 0 1 90 0z" fill="#E8A33D"/><path d="M50 200h300" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><text x="200" y="254" text-anchor="middle" font-family="Reem Kufi,serif" font-size="48" font-weight="700" fill="currentColor">أفق</text></svg>`}
+const stars=n=>'★'.repeat(Math.min(5,Math.max(1,Math.round(+n)||5)));
+const cardT=(x,b)=>`<div class="card person"><div class="av">${x.img?`<img src="${x.img}" alt="${esc(x.t)}" loading="lazy">`:esc((x.t||'م')[0])}</div><h3>${esc(x.t)}</h3>${x.role?`<span class="tag" style="align-self:center">${esc(x.role)}</span>`:''}<p style="color:var(--mute);font-size:15px;margin-top:8px;-webkit-line-clamp:unset">${esc(x.d)}</p>${b?`<a class="btn wa sm" target="_blank" rel="noopener" href="${wa(`مرحبًا ${D.s.name}، أودّ الاستفسار عن الدراسة مع المدرّس/ـة: ${x.t}`)}">${tr('book')}</a>`:''}</div>`;
+const cardR=x=>`<div class="card"><div class="body"><div class="stars">${stars(x.r)}</div><p style="-webkit-line-clamp:unset">${esc(x.d)}</p><div><b>${esc(x.t)}</b>${x.course?`<div class="meta">${esc(x.course)}</div>`:''}</div></div></div>`;
 const priceH=x=>`${x.old?`<s>${esc(x.old)}</s> `:''}${esc(x.p)}`;
 function cardC(x){return `<article class="card"><a class="thumb" href="#course/${x.id}">${x.img?`<img src="${x.img}" alt="${esc(x.t)}" loading="lazy">`:thumbArt(x)}</a><div class="body">${x.cat?`<span class="tag">${esc(x.cat)}</span>`:''}<h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><div class="meta"><span>${esc(x.l)}</span><span>${esc(x.h)}</span></div><div class="buy"><span class="price">${priceH(x)}</span><span><a class="btn ghost sm" href="#course/${x.id}">${tr('more')}</a> <a class="btn wa sm" target="_blank" rel="noopener" href="${wa(`مرحبًا ${D.s.name}، أرغب في الاشتراك في كورس: ${x.t} (${x.p})`)}">${tr('order')}</a></span></div></div></article>`}
-const cardP=x=>`<article class="card"><a class="thumb" href="#post/${x.id}">${x.img?`<img src="${x.img}" alt="" loading="lazy">`:thumbArt(x)}</a><div class="body"><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><a class="btn ghost sm" style="align-self:flex-start" href="#post/${x.id}">${tr('more')}</a></div></article>`;
+const dt=x=>x.ts?new Date(x.ts).toLocaleDateString(lang==='ar'?'ar-EG':'en-GB',{year:'numeric',month:'long',day:'numeric'}):'';
+const rt=x=>Math.max(1,Math.round(String(x.d||'').split(/\s+/).length/180));
+const cardP=x=>`<article class="card"><a class="thumb" href="#post-${x.id}">${x.img?`<img src="${x.img}" alt="" loading="lazy">`:thumbArt(x)}</a><div class="body">${x.cat?`<span class="tag">${esc(x.cat)}</span>`:''}<h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><div class="meta"><span>${dt(x)}</span><span>${rt(x)} ${tr('min')}</span></div><a class="btn ghost sm" style="align-self:flex-start" href="#post-${x.id}">${tr('more')}</a></div></article>`;
+let bcat='',bq='';
+function blogList(){
+ const all=D.posts.slice().reverse(),P=all.filter(x=>(!bcat||x.cat===bcat)&&(!bq||(x.t+x.d).includes(bq))),cats=[...new Set(all.map(x=>x.cat).filter(Boolean))];
+ $('#bc').innerHTML=[['',tr('all')],...cats.map(c=>[c,c])].map(([v,l])=>`<button class="chip ${v===bcat?'on':''}" data-bc="${esc(v)}">${esc(l)}</button>`).join('');
+ const f=P[0],r=P.slice(1);
+ $('#bl').innerHTML=f?`<article class="card feat"><a class="thumb" href="#post-${f.id}">${f.img?`<img src="${f.img}" alt="" loading="lazy">`:thumbArt(f)}</a><div class="body">${f.cat?`<span class="tag">${esc(f.cat)}</span>`:''}<h3>${esc(f.t)}</h3><p>${esc(f.d)}</p><div class="meta"><span>${dt(f)}</span><span>${rt(f)} ${tr('min')}</span></div><a class="btn sm" style="align-self:flex-start" href="#post-${f.id}">${tr('more')}</a></div></article>${r.length?`<div class="grid" style="margin-top:22px">${r.map(cardP).join('')}</div>`:''}`:`<div class="empty">${tr('none')}</div>`;
+ fx()}
+document.addEventListener('input',e=>{if(e.target.id==='bq'){bq=e.target.value.trim();blogList()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-bc]');if(b){bcat=b.dataset.bc;blogList()}
+ if(e.target.closest('[data-more]')){cmax+=6;renderHome()}});
 function renderHome(){
  const s=D.s;$('#lgName').textContent=$('#ftName').textContent=s.name;
  document.title=`${s.name} OFK | كورسات اللغة العربية`;
@@ -280,9 +310,9 @@ function renderHome(){
  $('#lv').innerHTML=`<option value="">${tr('lv')}</option>`+LV.map(l=>`<option ${l===lvl?'selected':''}>${l}</option>`).join('');
  const q=$('#q').value.trim();
  const L=D.courses.filter(x=>(!cat||x.cat===cat)&&(!lvl||x.l===lvl)&&(!q||(x.t+x.d).includes(q)));
- $('#grid').innerHTML=L.length?L.map(cardC).join(''):`<div class="empty">${tr('none')}</div>`;
- $('#tGrid').innerHTML=D.teachers.map(x=>`<div class="card person"><div class="av">${x.img?`<img src="${x.img}" alt="${esc(x.t)}">`:esc((x.t||'م')[0])}</div><h3>${esc(x.t)}</h3><p style="color:var(--mute);font-size:15px">${esc(x.d)}</p></div>`).join('');
- $('#rGrid').innerHTML=D.reviews.map(x=>`<div class="card"><div class="body"><div class="stars">${'★'.repeat(Math.min(5,Math.max(1,+x.r||5)))}</div><p style="-webkit-line-clamp:unset">${esc(x.d)}</p><b>${esc(x.t)}</b></div></div>`).join('');
+ $('#grid').innerHTML=L.length?L.slice(0,cmax).map(cardC).join('')+(L.length>cmax?`<div class="empty"><button class="btn ghost" data-more>${tr('moreC')}</button></div>`:''):`<div class="empty">${tr('none')}</div>`;
+ $('#tGrid').innerHTML=D.teachers.slice(0,4).map(x=>cardT(x)).join('');
+ $('#rGrid').innerHTML=D.reviews.slice(0,3).map(cardR).join('');
  $('#bGrid').innerHTML=D.posts.slice(-3).reverse().map(cardP).join('');
  $('#teachers').hidden=!D.teachers.length;$('#reviews').hidden=!D.reviews.length;$('#blog').hidden=!D.posts.length;
  $('#rC').innerHTML=D.courses.map(x=>`<option>${esc(x.t)}</option>`).join('');
@@ -290,17 +320,25 @@ function renderHome(){
 }
 const LEGAL={privacy:['سياسة الخصوصية','نجمع فقط البيانات التي ترسلها لنا طوعًا عبر واتساب (مثل الاسم والمستوى) لغرض التسجيل والتواصل، ولا نبيعها ولا نشاركها مع أي طرف ثالث. قد نستخدم أدوات إحصاء مجهولة الهوية لتحسين الموقع. للاستفسار أو لطلب حذف بياناتك تواصل معنا عبر واتساب.'],refund:['سياسة الاسترجاع','يمكنك طلب استرجاع رسوم الكورس خلال الفترة التي نحددها لك عند التسجيل وقبل حضور أكثر من الحصة الأولى. تُراجع الطلبات عبر واتساب وتُعالج خلال أيام عمل قليلة. (عدّل هذه الشروط لتناسب سياستك الفعلية.)']};
 function renderPage(p,id){
- const back=`<a class="btn ghost sm" href="#">${tr('back')}</a>`;let h='';
+ const back=`<a class="btn ghost sm" href="#">${tr('back')}</a>`;let h='',w=0;
  if(p==='course'){const x=D.courses.find(c=>c.id==id);if(!x)return location.hash='';
   document.title=`${x.t} | ${D.s.name}`;const v=ytId(x.v);
   setLD({'@context':'https://schema.org','@type':'Course',name:x.t,description:x.d,provider:{'@type':'Organization',name:D.s.name}});
   h=`${back}<h1 style="margin-top:14px">${esc(x.t)}</h1><div class="meta" style="margin-top:6px">${x.cat?`<span class="tag">${esc(x.cat)}</span>`:''}<span>${esc(x.l)}</span><span>${esc(x.h)}</span></div><div class="big">${x.img?`<img src="${x.img}" alt="${esc(x.t)}">`:thumbArt(x)}</div><p class="txt">${esc(x.d)}</p>${v?`<iframe class="yt-frame" src="https://www.youtube-nocookie.com/embed/${v}" title="video" allowfullscreen loading="lazy"></iframe>`:''}<div class="buy"><span class="price" style="font-size:30px">${priceH(x)}</span><a class="btn wa" target="_blank" rel="noopener" href="${wa(`مرحبًا ${D.s.name}، أرغب في الاشتراك في كورس: ${x.t} (${x.p})`)}">${tr('order')}</a></div>`}
  else if(p==='post'){const x=D.posts.find(c=>c.id==id);if(!x)return location.hash='';document.title=`${x.t} | ${D.s.name}`;
-  setLD({'@context':'https://schema.org','@type':'Article',headline:x.t,publisher:{'@type':'Organization',name:D.s.name}});
-  h=`${back}<h1 style="margin-top:14px">${esc(x.t)}</h1>${x.img?`<div class="big"><img src="${x.img}" alt=""></div>`:''}<p class="txt">${esc(x.d)}</p>`}
- else if(p==='blogs'){h=`${back}<h1 style="margin:14px 0 20px">${tr('hB')}</h1><div class="grid">${D.posts.slice().reverse().map(cardP).join('')||`<div class="empty">${tr('none')}</div>`}</div>`}
+  setLD({'@context':'https://schema.org','@type':'Article',headline:x.t,datePublished:x.ts?new Date(x.ts).toISOString():undefined,publisher:{'@type':'Organization',name:D.s.name}});
+  const rl=D.posts.filter(q=>q.id!=x.id&&(!x.cat||q.cat===x.cat)).slice(-3);
+  h=`<a class="btn ghost sm" href="#blogs">${tr('back')}</a><h1 style="margin-top:14px">${esc(x.t)}</h1><div class="meta" style="margin-top:6px">${x.cat?`<span class="tag">${esc(x.cat)}</span>`:''}<span>${dt(x)}</span><span>${rt(x)} ${tr('min')}</span></div><div class="big">${x.img?`<img src="${x.img}" alt="">`:thumbArt(x)}</div><p class="txt post">${esc(x.d)}</p><p><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(x.t+' '+location.href.split('#')[0]+'#post-'+x.id)}">${tr('share2')}</a></p>${rl.length?`<h2 style="margin:36px 0 14px">${tr('rel')}</h2><div class="grid">${rl.map(cardP).join('')}</div>`:''}`}
+ else if(p==='blogs'){w=1;document.title=`${tr('hB')} | ${D.s.name}`;h=`${back}<h1 style="margin:14px 0 6px">${tr('hB')}</h1><p class="txt" style="margin-top:0">${tr('bI')}</p><div class="tools" style="margin:14px 0"><input id="bq" type="search" placeholder="${tr('bs')}" value="${esc(bq)}" aria-label="search"><span class="tools" id="bc"></span></div><div id="bl"></div>`}
+  else if(p==='allteachers'){w=1;document.title=`${tr('hT')} | ${D.s.name}`;
+  h=`${back}<h1 style="margin:14px 0 6px">${tr('hT')}</h1><p class="txt" style="margin-top:0">${tr('tI')}</p><div class="grid">${D.teachers.map(x=>cardT(x,1)).join('')||`<div class="empty">${tr('none')}</div>`}</div><div class="endcta"><h2>${tr('ready')}</h2><a class="btn wa" target="_blank" rel="noopener" href="${wa('مرحبًا '+D.s.name+'، أودّ التسجيل في أحد الكورسات.')}">${tr('wa')}</a></div>`}
+ else if(p==='allreviews'){w=1;document.title=`${tr('hR')} | ${D.s.name}`;
+  const R=D.reviews,n=R.length,avg=n?R.reduce((a,x)=>a+Math.min(5,Math.max(1,+x.r||5)),0)/n:0;
+  const bars=[5,4,3,2,1].map(k=>{const c=R.filter(x=>Math.min(5,Math.max(1,Math.round(+x.r||5)))===k).length;return `<div class="bar"><span>${k}★</span><i><u style="width:${n?c/n*100:0}%"></u></i><span>${c}</span></div>`}).join('');
+  if(n)setLD({'@context':'https://schema.org','@type':'EducationalOrganization',name:D.s.name,aggregateRating:{'@type':'AggregateRating',ratingValue:avg.toFixed(1),reviewCount:n}});
+  h=`${back}<h1 style="margin:14px 0 6px">${tr('hR')}</h1><p class="txt" style="margin-top:0">${tr('rI')}</p>${n?`<div class="rsum"><div class="big-n">${avg.toFixed(1)}</div><div><div class="stars">${stars(avg)}</div><div class="meta">${n} ${tr('rate')}</div></div><div class="bars">${bars}</div></div>`:''}<div class="grid">${R.slice().reverse().map(cardR).join('')||`<div class="empty">${tr('none')}</div>`}</div><div class="endcta"><h2>${tr('ready')}</h2><a class="btn wa" target="_blank" rel="noopener" href="${wa('مرحبًا '+D.s.name+'، أودّ مشاركة رأيي في الكورسات.')}">${tr('share')}</a></div>`}
  else{const l=LEGAL[p];h=`${back}<h1 style="margin-top:14px">${l[0]}</h1><p class="txt">${l[1]}</p>`}
- $('#page').innerHTML=`<div class="detail">${h}</div>`;fx();
+ $('#page').innerHTML=`<div class="detail${w?' wide':''}">${h}</div>`;if(p==='blogs')blogList();fx();
 }
 function route(){
  const [p,id]=location.hash.slice(1).split('/'),adm=p==='admin';
@@ -337,7 +375,7 @@ let io;
 function count(b){const t=b.dataset.n;if(!/^\d+$/.test(t))return;const n=+t,t0=performance.now();
  (function f(now){const p=Math.min(1,(now-t0)/1200);b.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
 function fx(){
- const els=$$('#site .card,#site .step,#site .head,#site .stat,#site details,#register .panel,#site .big');
+ const els=$$('#site .card,#site .step,#site .head,#site .stat,#site details,#register .panel,#site .big,#site .rsum,#site .endcta');
  if(!('IntersectionObserver'in window)){els.forEach(e=>e.classList.add('in'));return}
  io=io||new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');io.unobserve(t);
   const b=t.querySelector('b[data-n]');b&&count(b);setTimeout(()=>t.style.transitionDelay='',1000)}),{threshold:.1});
@@ -402,6 +440,7 @@ $('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObje
 $('#imp').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(!j.s)throw 0;
  D.s={...D.s,...j.s};await putS();for(const c of COLS)for(const o of j[c]||[])await put(c,o);toast('تم الاستيراد');renderAdmin()}catch{toast('ملف غير صالح')}};
 
+$('#seed').onclick=async()=>{try{for(const c of['courses','posts'])for(const o of DEF[c])if(!D[c].some(x=>x.id==o.id))await put(c,o);toast('تمت الإضافة');renderAdmin()}catch{toast('فشلت الإضافة')}};
 /* ---------- boot ---------- */
 $('#yr').textContent=new Date().getFullYear();
 applyLang();
